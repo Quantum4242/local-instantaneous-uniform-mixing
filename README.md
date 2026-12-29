@@ -17,6 +17,8 @@ For any nonempty set of starting sites with independently supported relative gap
 
 The theorem is a special-sector contribution towards [Coutinho–Guo Open Problem 3.3](https://doi.org/10.1515/spma-2024-0025), not a claim to solve the entire global problem. Random-time uniform average mixing, approximate mixing, and exact instantaneous mixing are different notions.
 
+The later [QWM-06 general spectral decidability paper](https://github.com/Quantum4242/quantum-uniform-mixing-decidability) removes the independent-gap restriction for **global exact** instantaneous mixing and gives a random-time existence decision. The present paper retains a more explicit **local** classification by supported mode count, projector conditions, and the multi-start synchronization theorem; the general global existence criterion does not replace these structural results.
+
 ## Read
 
 - [English paper (PDF)](papers/independent-mixing-en.pdf) · [LaTeX](papers/independent-mixing-en.tex)
@@ -36,10 +38,10 @@ python test_independent_mixing_exact.py
 python test_independent_audit.py
 ```
 
-On Linux, run `bash scripts/verify.sh` to rebuild and replay the legacy quantum-walk modules, build the pinned external Schanuel dependency, convert the quantum-walk imports to the Lean module system, and compile and replay the linked declarations. This is a large build; the external closure alone contains 1,710 modules. `bash scripts/verify.sh legacy` and `bash scripts/verify.sh linked` split the two verification paths. No unpublished general decision theorem is included.
+On Linux, run `bash scripts/verify.sh` to rebuild and replay the legacy quantum-walk modules, build the pinned external Schanuel dependency, convert the quantum-walk imports to the Lean module system, and compile and replay the linked declarations. This is a large build; the external closure alone contains 1,710 modules. `bash scripts/verify.sh legacy` and `bash scripts/verify.sh linked` split the two verification paths. This release does not include the later general decision development; that is available separately in QWM-06.
 
 本文的主分类及多起点同步推论已形式化；两个无限构造及精确程序属于解析/计算成果，并未单独形式化。论文未经过外部同行评审。参考来源、复现范围和外部定理归属均单独列明。
 
 ## AI-use declaration
 
-Mathematical exploration, proof development, formalization, computation, and manuscript drafting involved substantial AI assistance. External mathematics and software are credited to their respective sources. No personal author name is assigned.
+This research was completed collaboratively by a human researcher and AI systems. The human researcher contributed question selection, research direction and progress evaluation; AI systems contributed mathematical exploration, proof development, formalization, computation and manuscript drafting. External mathematics and software are credited to their respective sources. No personal author name is assigned.
