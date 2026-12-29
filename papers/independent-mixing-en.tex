@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Local Instantaneous Uniform Mixing with Rationally Independent Spectral Gaps}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Qb}{\overline{\mathbb Q}}
+\title{Local Instantaneous Uniform Mixing with Rationally Independent Spectral Gaps}
+\author{}
+\date{Preprint --- 29 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}{\LARGE Local Instantaneous Uniform Mixing with Rationally Independent Spectral Gaps\par}\vspace{.7em}{\small Preprint --- 29 December 2026\par}\end{center}\vspace{-.6em}
+\begin{abstract}
+We classify local instantaneous uniform mixing for finite algebraic Hermitian Hamiltonians with rationally independent relative gaps in the initial state's spectral support. Two supported modes admit an elementary projector criterion. Three require an equal-weight antipodal pair and a complementary projector of diagonal weight $1/\sqrt N$, with disjoint supports; four or more are impossible. The proof uses transcendence rank, quadratic irreducibility and negative-coherence rigidity. Applications include nonsquare-dimension and doubly transitive Galois obstructions, square-order realizations, and separation of exact instantaneous, approximate, and random-time mixing. The classification is verified in Lean 4 against the linked external Schanuel development. An exact-algebraic prototype decides the independent-gap sector. 
+\end{abstract}
+\section{Setting and main theorem}
+Let $H=H^*$ be an $N\times N$ matrix with algebraic entries, $N>1$, and $U(t)=e^{itH}$. Fix a coordinate state $e_v$. Local instantaneous uniform mixing means $|U(t)_{uv}|^2=1/N$ for every $u$ at a common $t>0$. Global instantaneous mixing requires every start to mix at the same time. Approximate mixing and freely chosen random-time average mixing are distinct notions. A time-free spectral characterization of global instantaneous mixing is Open Problem 3.3 in Coutinho and Guo \cite{CG}; local and approximate mixing have been investigated in \cite{Monterde,Chiral}. The two-mode case includes the cone and complete-graph examples of Godsil \cite{Sedentary}. Association-scheme methods \cite{GMR,Kang} and the recent Schanuel/common-factor cycle arguments \cite{Ye,Balani} provide important special cases. We use the common-factor principle in a different setting: arbitrary algebraic Hermitian matrices with an independent supported gap set. The new structural content concerns three-mode rigidity and the universal obstruction from four supported modes onwards. 
+Let $E_1,\ldots,E_m$ be the spectral projectors with $E_j e_v\ne0$, with distinct eigenvalues $\lambda_j$. Write
+\[
+ a_j=(E_j)_{vv}=\|E_j e_v\|^2>0,\qquad \sum_j a_j=1,\qquad b=N^{-1/2},\quad c=b^2.
+\]
+Assume the $m-1$ gaps $\lambda_j-\lambda_m$ are linearly independent over $\mathbb Q$.
+\begin{theorem}\label{thm:main}
+Local instantaneous uniform mixing from $v$ satisfies the following classification.
+\begin{enumerate}
+\item If $m=1$, it is impossible.
+\item If $m=2$, write $a=a_1$ and $w=|(E_1)_{uv}|^2$ for any fixed $u\ne v$. It occurs iff
+\[
+ c\le4w,\qquad (1-c)w=ca(1-a),\qquad
+ |(E_1)_{jv}|^2=w\quad(j\ne v).
+\]
+\item If $m=3$, it occurs iff some ordering $(r,s,\ell)$ satisfies $a_r=a_s=(1-b)/2$, $a_\ell=b$, and the two vectors $(E_r-E_s)e_v$ and $E_\ell e_v$ have disjoint supports partitioning the vertices, with every nonzero entry of both vectors of modulus $b$. In particular $N$ is a square.
+\item If $m\ge4$, it is impossible.
+\end{enumerate}
+In (2) a positive time is $\arccos(1-c/(2w))/|\lambda_1-\lambda_2|$; in (3) one is $\pi/|\lambda_r-\lambda_s|$.
+\end{theorem}
+In (2) the equality is redundant once the off-diagonal moduli coincide, since $\sum_{u\ne v}|(E_1)_{uv}|^2=a(1-a)$. It is retained to match the verified predicate. For $m\le3$ the analytic proof needs only classical transcendence theory; for $m\ge4$ we use complex Schanuel, as supplied by the external formal proof \cite{OpenAI,Sutherland}. Our Lean development links that proof rather than adding a conjectural axiom. The local theorem does not assert a common global time across vertices.
+
+\section{Arithmetic and spectral reduction}
+The projectors are algebraic by Lagrange interpolation over all distinct eigenvalues. A projector with zero $vv$ entry has zero $v$ column and row since $\|E_j e_v\|^2=(E_j)_{vv}$. Thus restriction to the support is exact. Up to a common phase the endpoint amplitude is $\sum_r d_rz_r$, where $d_r=(E_r)_{uv}$, $z_m=1$ and $z_r=e^{it(\lambda_r-\lambda_m)}$. For $u\ne v$, $\sum d_r=0$.
+\begin{lemma}[Phase rank]\label{lem:rank}
+At every $t>0$, at least $m-2$ of the $m-1$ relative phases are algebraically independent over $\Qb$.
+\end{lemma}
+\begin{proof}
+Apply Schanuel to the independent numbers $it(\lambda_r-\lambda_m)$. Their field has transcendence degree at most one over $\Qb$ because the gaps are algebraic. Their exponentials therefore supply at least $m-2$ independent coordinates. For two gaps, the classical Gelfond--Schneider theorem (see also its quantum-walk use in \cite{GMR}) suffices: if $z_1\ne1$ is algebraic, $z_2$ is a value of $z_1^{\beta_2/\beta_1}$ with algebraic irrational exponent; if $z_1=1$, then $\beta_1t=2k\pi$, $k\ne0$, and $z_2$ is a value of $(-1)^{2k\beta_2/\beta_1}$. Both phases cannot be algebraic.
+\end{proof}
+With one mode probabilities are constant. With two modes $D=|z_1-z_2|^2$ ranges over $[0,4]$, the return probability is $1-a(1-a)D$, and the off-diagonal probabilities are $D|(E_1)_{uv}|^2$. Eliminating $D$ proves (2).
+
+\section{Four or more supported modes}
+Using Lemma~\ref{lem:rank}, choose the omitted variable $x=z_1$ and independent remaining variables, including $y=z_2$. Put
+$A=a_m+\sum_{j=2}^{m-1}a_jz_j$, $B=a_m+\sum_{j=2}^{m-1}a_j/z_j$. The return equation is
+\[
+ p(x)=a_1Bx^2+(AB+a_1^2-c)x+a_1A=0.
+\]
+Its discriminant is $(AB-(a_1+b)^2)(AB-(a_1-b)^2)$. Put $A'=A-a_2y$, $B'=B-a_2/y$, $C=A'B'$. There is at least one additional variable; $C$ is a nonconstant Laurent polynomial and is transcendental over $\Qb$. Clearing $y$ in each discriminant factor gives
+\[
+ a_2B'y^2+(C+a_2^2-\eta)y+a_2A',\qquad \eta=(a_1\pm b)^2 .
+\]
+These quadratics are separable (their discriminants are nonzero polynomials in $C$), have nonzero leading and constant terms, and are coprime since their difference is a nonzero multiple of $y$. Over the algebraic closure of the coefficient field in the other variables, each root of each numerator occurs with multiplicity one, and no root is zero. The denominator $y^2$ cannot cancel any of these roots. Thus their product is not a square in the rational function field. Thus $p$ is irreducible over the field of the remaining independent phases.
+
+For a distinct endpoint put $D=\sum_{j\ne1}d_jz_j$, $F=\sum_{j\ne1}\bar d_j/z_j$. Its quadratic has coefficients $d_1F$, $|d_1|^2+DF-c$, $\bar d_1D$. A common root with the irreducible return quadratic forces proportionality with factor $k$ in that field. If $d_1=0$ then $k=0$, contradicting evaluation of the endpoint Laurent polynomial at all phases one ($-c$).
+Otherwise cross multiplication gives $Ad_1F=\bar d_1DB$. Independence of the remaining phases permits coefficient comparison. With $T_j=d_j/a_j$ the coefficients of distinct ratios give $d_1\bar T_l=\bar d_1T_j$ for distinct $j,l\ne1$. There are at least three such indices, hence all $T_j=T$. The constant coefficient implies $k=\bar d_1T/a_1\in\Qb$. Hence the proportionality is a constant Laurent identity; evaluating at all phases one gives $k=-c/(1-c)<0$. Comparing any three distinct pair coefficients gives $(d_j/a_j)\overline{(d_l/a_l)}=k$ for $j\ne l$. Multiplying two consecutive relations yields the positive number $k^2$ and also $k|d_l/a_l|^2\le0$, a contradiction. This proves (4).
+
+\section{Three supported modes}
+Write weights $A,B,C$ and relative phases $x,y,1$, with $y$ transcendental after relabeling. The cleared discriminant factors are
+\[
+ BCy^2+(B^2+C^2-(A\pm b)^2)y+BC.
+\]
+They are coprime and their product can be square only if both degenerate. Comparing the larger and smaller of the squared lengths gives $\{A,b\}=\{B,C\}$. The cleared leading form is $A(Cy+B)$, and the cleared constant form is $Ay(By+C)$. At the nonzero root $-B/C$ of the first, the second vanishes exactly when $B=C$; at that point the middle coefficient equals $y(A^2-b^2)$. Hence a common root of all coefficients occurs only if $B=C$ and $A=b$. Outside the resulting exceptional weight patterns, the return quadratic is irreducible. Cross multiplication and transcendence force the linear leading coefficient of the endpoint polynomial to vanish at the separated root of the return leading coefficient. Thus the two leading polynomials have a constant ratio, and the preceding negative-coherence argument excludes mixing.
+
+Reorder the exceptional weights to $a,a,b$, $a=(1-b)/2$. The return equation factors as
+\[
+ xy[(b+ax+ay)(b+a/x+a/y)-b^2]
+ =a(x+y)[a(x+y)+b(1+xy)].
+\]
+If $a=b$ the second factor is $a(1+x)(1+y)$, so some pair is antipodal. Otherwise the second factor forces $y=-(ax+b)/(bx+a)$. The denominator cannot vanish at a unit phase, and the invertible Möbius relation and Lemma~\ref{lem:rank} imply both phases are transcendental. For a distinct endpoint write $d+ux+vy$ with $d+u+v=0$. Its modulus equation forces
+\[
+ P(X)Q(X)=b^2X(bX+a)(aX+b),
+\]
+with
+\begin{align*}
+ P(X)&=buX^2+[(a-b)u-(a+b)v]X-au-(a+b)v,\\
+ Q(X)&=[-a\bar u-(a+b)\bar v]X^2+
+       [(a-b)\bar u-(a+b)\bar v]X+b\bar u .
+\end{align*}
+This follows by clearing denominators in the actual conjugate-amplitude equation and using transcendence of $x$. At $X=1,-1$ we obtain respectively $4|v|^2=b^2$ and $4|u|^2=b^2$. Thus $P$ has degree two; the right hand side has degree three, so the quadratic coefficient of $Q$ vanishes. Hence $a u=-(a+b)v$, contradicting equal nonzero moduli.
+
+Only the antipodal branch survives. On $y=-x$ the amplitude is $d+(u-v)x$ and $x$ is transcendental. Its constant modulus equation forces $d=0$ or $u-v=0$, with the nonzero component having modulus $b$. Conversely these conditions suffice for every unit $x$ on that branch, realized at the positive time in Theorem~\ref{thm:main}. The squared norm of the reference projector column is $b$ and each nonzero entry has squared modulus $b^2$, hence the support has size $1/b=\sqrt N$. This proves (3) including the equal-weight case $N=9$.
+
+\section{Applications and sharpness}
+\begin{corollary}
+At least three supported modes with independent relative gaps in a nonsquare dimension preclude local instantaneous mixing. A doubly transitive Galois action on at least four supported eigenvalues also precludes it.
+\end{corollary}
+The first assertion is immediate. For the second, the absence of nontrivial zero-sum rational root relations under a doubly transitive Galois action is classical \cite{Dixon}. An elementary proof uses the orbit Gram matrix with common diagonal $D$ and common off-diagonal $B$; their difference is positive by summing squared differences. For example the graph with edges $01,02,03,05,12,14,23$ has characteristic polynomial $X^6-7X^4-4X^3+6X^2+2X-1$, irreducible modulo 5 and with squarefree factor degrees $1,5$ modulo 17, giving double transitivity. The irreducible reduction implies transitivity; the squarefree factorization gives a Galois element of cycle type $(1,5)$ by the standard unramified prime factorization theorem. A transitive group containing such an element is doubly transitive because a point stabilizer acts transitively on the other five points. The prototype checks a nonsingular Krylov matrix at every start, certifying full support: its columns lie in the span of the supported spectral projections. No finite graph enumeration is part of the theorem.
+\begin{proposition}[Square-order sharpness]
+The three-mode criterion is realized by a real symmetric algebraic Hamiltonian for every $N=s^2$, $s\ge2$.
+\end{proposition}
+Choose $S$ of size $s$ containing $v$, let $p=s^{-1}\mathbf1_S$, $q=s^{-1}\mathbf1_{S^c}$ and $u=(e_v-p+q)/2$, $w=(e_v-p-q)/2$. The three vectors $p,u,w$ are mutually orthogonal because $p^Te_v=\|p\|^2=1/s$ and $\|e_v-p\|^2=\|q\|^2=1-1/s$. Their rank-one projections take $e_v$ to the corresponding vectors. Assign eigenvalues $0,\sqrt2,\sqrt3$ on these modes and $1$ on the complement. The supported gaps are independent and the disjoint-support condition holds. No claim of unweighted adjacency is made. Figure~\ref{fig:support} depicts the support decomposition in dimension $16$.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.72\linewidth]{support-decomposition.pdf}
+\caption{A sharp three-mode example in dimension $16$: the moduli of $p$ and $u-w=q$ occupy disjoint supports of sizes $4$ and $12$. At the antipodal time, the two contributions combine to a flat probability column. This is a coordinate-support illustration, not an adjacency plot.}
+\label{fig:support}
+\end{figure}
+\begin{proposition}[Separation of mixing notions]
+At every power of two $N\ge4$ there is a positive algebraically weighted complete graph with no local exact instantaneous mixing, but with approximate instantaneous mixing and finite random-time uniform average mixing.
+\end{proposition}
+Use normalized Walsh eigenvectors and assign an integer $L>\sum_{j>0}\sqrt{p_j}$ to the all-ones mode, distinct prime square roots to the others. Center by the mean to remove loops; off-diagonal weights remain positive. Relative gaps are independent and every start has full support. The independent orbit is dense in the relative phase torus (Kronecker's theorem; equivalently, all nontrivial integer characters have zero limiting time average, so trigonometric polynomial approximation gives density); phases $i^{\operatorname{wt}(j)}$ give a tensor product of two-dimensional flat unitaries. The diagonal-mode average is uniform because the Walsh eigenbasis is flat. For each nonzero gap $\omega$ an equal-weight law at $0,\pi/|\omega|$ annihilates its Fourier coefficient; convolving all such laws and translating to positive times yields finite uniform average mixing.
+
+\section{Arithmetic interface and reproducibility}
+For a totally real finite Galois splitting field, let $T_{ij}=\operatorname{Tr}_{K/\mathbb Q}(\lambda_i\lambda_j)$. Then for rational $c_j$ the exact relative relation test is
+\[
+ \sum_{j\ne0}c_j(\lambda_j-\lambda_0)=0
+ \iff\ \forall i,\ \sum_{j\ne0}(T_{ij}-T_{i0})c_j=0 .
+\]
+The orbit Gram identity and positivity of the sum of squared real conjugates prove it. More generally exact coordinates in a common algebraic number field give a rational matrix of frequencies; a Smith decomposition of the cleared integer matrix yields a saturated integer relation lattice. These classical arithmetic tools furnish an interface even for dependent spectra.
+
+The exact-algebraic prototype evaluates the independent sector, extracts integral frequency coordinates, computes saturated integer relations and can export the endpoint Laurent targets. It explicitly reports a dependent spectrum as outside the independent sector, rather than falsely excluding it. It is not formally verified and does not implement the full semialgebraic decision step. The regression suite checks complete graphs, the square-order realizations, positive and negative cases, dependent spectra, $C_4$, a six-vertex modular certificate, and complex algebraic row signings.
+
+\paragraph{Formal verification.}
+The row and column convention classification theorems (fully qualified Lean names in the verification manifest) formalize Theorem~\ref{thm:main} for actual matrix exponential probabilities. The wrapper applies the row criterion to $H^T$: the spectrum is unchanged and the interpolating spectral projectors transpose, so the criteria are precisely the column conditions above. The release package includes 93 custom dependency modules and five linking/interface modules, with the external Schanuel theorem pinned and credited in the verification manifest. The original dependency modules underwent stock LeanChecker replay; the linking modules passed module-aware kernel replay against the compiled external proof. All reported axioms are standard. The square-order construction, separation family and exact-algebraic program are analytic/computational results, not separate Lean-certified examples. The full external closure was built locally, but was not replayed independently here. The external verification of the original Schanuel development is separately documented in \cite{Sutherland}. This article and its program have not been independently peer reviewed. The scope of the originality comparison is recorded in the supplementary review notes.
+
+\begin{thebibliography}{99}
+\bibitem{CG} G. Coutinho and K. Guo, Selected open problems in continuous-time quantum walks, \emph{Special Matrices} (2024), \href{https://doi.org/10.1515/spma-2024-0025}{doi:10.1515/spma-2024-0025}.
+\bibitem{Monterde} H. Monterde, Local $\epsilon$-uniform mixing in continuous quantum walks, \href{https://arxiv.org/abs/2603.20977}{arXiv:2603.20977} (2026).
+\bibitem{Chiral} L. Levine et al., Uniform mixing in chiral quantum walks, \href{https://arxiv.org/abs/2605.04414}{arXiv:2605.04414v3} (2026).
+\bibitem{Sedentary} C. Godsil, Sedentary quantum walks, \emph{Linear Algebra Appl.} 614 (2021), 356--375, \href{https://doi.org/10.1016/j.laa.2020.08.027}{doi:10.1016/j.laa.2020.08.027}.
+\bibitem{GMR} C. Godsil, N. Mullin and A. Roy, Uniform mixing and association schemes, \emph{Electron. J. Combin.} 24(3), P3.22 (2017).
+\bibitem{Kang} M. Kang, Moment methods for uniform average mixing on strongly regular graphs, \href{https://arxiv.org/abs/2610.10017}{arXiv:2610.10017} (2026).
+\bibitem{Ye} Z. Ye, Instantaneous uniform mixing on cycle graphs, v1.0.1 (December 2026), recorded at \href{https://openquantumproblems.com/p/A36}{OQP A36}.
+\bibitem{Balani} R. Balani, Uniform mixing of continuous-time quantum walks on cycles and Schanuel's conjecture, \href{https://arxiv.org/abs/2612.33602}{arXiv:2612.33602v2} (2026).
+\bibitem{Dixon} J. D. Dixon, Polynomials with nontrivial relations between their roots, \emph{Acta Arith.} 82 (1997), 293--302, Theorem 1$'$.
+\bibitem{OpenAI} OpenAI, Schanuel's conjecture (December 11, 2026), manuscript and Lean development, \url{https://github.com/openai/math/tree/main/preprints/Schanuels-conjecture-December-11-2026}; source commit \texttt{0a7d702ba75d}.
+\bibitem{Sutherland} A. V. Sutherland, verification report for the Schanuel formalization, \url{https://math.mit.edu/~drew/schanuel/}.
+\end{thebibliography}
+
+\section*{AI-use declaration}
+This work was developed with substantial AI assistance in mathematical exploration, proof development, formalization, exact computations, and manuscript drafting. The external proof and the cited classical results are attributed to their respective sources. Formal and computational checks do not constitute independent peer review. No personal author name is assigned to this preprint.
+\end{document}

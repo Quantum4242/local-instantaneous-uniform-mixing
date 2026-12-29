@@ -1,0 +1,24 @@
+K2 yes rank 1 time pi/4
+K3 yes rank 1 time 2*pi/9
+K4 yes rank 1 time pi/4
+K5 no rank 1 time None
+single supported no rank 0 time None
+square 4 yes rank 2 time pi/(-sqrt(2) + sqrt(3))
+square 9 yes rank 2 time pi/(-sqrt(2) + sqrt(3))
+square 16 yes rank 2 time pi/(-sqrt(2) + sqrt(3))
+square 25 yes rank 2 time pi/(-sqrt(2) + sqrt(3))
+square 36 yes rank 2 time pi/(-sqrt(2) + sqrt(3))
+square 64 yes rank 2 time pi/(-sqrt(2) + sqrt(3))
+asymmetric two-mode no rank 1 time None
+four independent no rank 3 time None
+four dependent outside-independent-sector rank 2 time None
+dependent Laurent target count 4 integer kernel [[-1], [-1], [1]]
+C4 outside-independent-sector rank 1 time None
+six-vertex modular start 0 no rank 5 time None
+six-vertex modular start 1 no rank 5 time None
+six-vertex modular start 2 no rank 5 time None
+six-vertex modular start 3 no rank 5 time None
+six-vertex modular start 4 no rank 5 time None
+six-vertex modular start 5 no rank 5 time None
+chiral/signing square 4 yes rank 2 time pi/(-sqrt(2) + sqrt(3))
+ALL CHECKS PASSED

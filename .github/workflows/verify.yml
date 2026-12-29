@@ -1,0 +1,43 @@
+name: Verify independent-gap classification
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m pip install -r tests/requirements.txt
+          cd tests
+          python3 test_independent_mixing_exact.py
+          python3 test_independent_audit.py
+  legacy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Fresh quantum-walk build and stock replay
+        env:
+          QW_CACHE: ${{ runner.temp }}/independent-lean
+          QW_JOBS: 2
+        run: bash scripts/verify.sh legacy
+  linked:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Fresh pinned Schanuel and classification build
+        env:
+          QW_CACHE: ${{ runner.temp }}/independent-lean
+          QW_JOBS: 2
+        run: bash scripts/verify.sh linked

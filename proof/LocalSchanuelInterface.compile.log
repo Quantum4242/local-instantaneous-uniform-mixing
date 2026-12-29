@@ -1,0 +1,2 @@
+'LocalSchanuelInterface.standard_of_published' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSchanuelInterface.rank_of_published' depends on axioms: [propext, Classical.choice, Quot.sound]

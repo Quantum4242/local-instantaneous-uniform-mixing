@@ -1,0 +1,2 @@
+'IntegratedGaloisMixing.nonsquare_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegratedGaloisMixing.galois_no_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]

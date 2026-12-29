@@ -1,0 +1,10 @@
+.cache/
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+__pycache__/
+*.aux
+*.out
+*.log
+!proof/*.log

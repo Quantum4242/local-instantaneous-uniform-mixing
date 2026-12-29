@@ -1,0 +1,157 @@
+\IfFileExists{ctexart.cls}{\documentclass[UTF8,11pt,a4paper]{ctexart}}{
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\renewcommand{\abstractname}{摘要}
+}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[hidelinks,pdfauthor={},pdftitle={有理线性独立谱间隙下的局部瞬时均匀混合}]{hyperref}
+\renewcommand{\proofname}{证明}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{proposition}[theorem]{命题}
+\newcommand{\Qb}{\overline{\mathbb Q}}
+\title{有理线性独立谱间隙下的局部瞬时均匀混合}
+\author{}
+\date{2026年12月29日·预印本}
+\setlength{\emergencystretch}{4em}
+\begin{document}
+\begin{center}{\LARGE 有理线性独立谱间隙下的局部瞬时均匀混合\par}\vspace{.7em}{\small 2026年12月29日·预印本\par}\end{center}\vspace{-.6em}
+\begin{abstract}
+研究有限代数厄米哈密顿量在起始顶点有效谱间隙有理线性独立时的局部瞬时均匀混合，给出完全不含时间变量的充要分类。两个有效谱模式由谱投影矩阵的初等代数条件判定；三个有效谱模式须存在一对返回权重相等的反相模式，另一个模式的返回权重为 $1/\sqrt N$，并满足相应谱投影向量的支撑分离条件；四个及以上有效谱模式均不可能实现精确瞬时均匀混合。证明结合超越次数约束、返回概率二次式、常数比例刚性和负相干矛盾。进一步得到非平方维数禁阻、双传递 Galois 群判据、任意平方维数的可实现构造，以及区分精确瞬时、近似瞬时和随机时间平均混合的无限加权图族。主分类定理已在 Lean 4 中形式化，并接入外部 Schanuel 定理证明。配套精确代数程序能够在独立间隙范围内执行判定、提取整数谱坐标，不宣称已实现任意依赖谱的完整求解。
+\end{abstract}
+\section{问题与主要定理}
+给定 $N>1$ 维有限代数厄米矩阵 $H=H^*$，演化矩阵为 $U(t)=e^{itH}$。固定初态 $e_v$，若存在 $t>0$ 使任意末态 $u$ 满足 $|U(t)_{uv}|^2=1/N$，则称起始顶点 $v$ 存在局部瞬时均匀混合。全局瞬时均匀混合要求全部起点在同一时刻均匀；近似瞬时混合和随机时间均匀平均混合具有不同的物理含义。Coutinho 与 Guo 的开放问题3.3要求建立不含时间的谱判据\cite{CG}。已有局部混合和近似混合研究\cite{Monterde,Chiral}；两模式情形包含 Godsil 的锥图与完全图结果\cite{Sedentary}。关联方案和近期结合 Schanuel 定理与公共因子的环图研究\cite{GMR,Kang,Ye,Balani}构成本工作的背景。本文在不同设定中使用公共因子思想，主要结构贡献为独立间隙下三模式的刚性及四模式以上的普遍禁阻。本文研究独立有效谱间隙的完整分类，并不处理任意谱关系的全部情形。
+
+设 $E_1,\ldots,E_m$ 为满足 $E_j e_v\ne0$ 的不同谱投影，对应特征值 $\lambda_j$。令
+\[
+ a_j=(E_j)_{vv}=\|E_j e_v\|^2>0,\qquad \sum_j a_j=1,\qquad b=N^{-1/2},\quad c=b^2.
+\]
+假设 $m-1$ 个谱间隙 $\lambda_j-\lambda_m$ 在 $\mathbb Q$ 上线性独立。
+\begin{theorem}\label{thm:main}
+起始顶点 $v$ 的局部瞬时均匀混合满足下列分类。
+\begin{enumerate}
+\item $m=1$ 时不可能混合。
+\item $m=2$ 时，令 $a=a_1$，固定任意异于 $v$ 的顶点 $u$，令 $w=|(E_1)_{uv}|^2$。存在混合当且仅当
+\[
+ c\le4w,\quad (1-c)w=ca(1-a),\quad |(E_1)_{jv}|^2=w\quad(j\ne v).
+\]
+\item $m=3$ 时，存在混合当且仅当存在一个排列 $(r,s,\ell)$ 满足 $a_r=a_s=(1-b)/2$，$a_\ell=b$；且 $(E_r-E_s)e_v$ 与 $E_\ell e_v$ 的支撑互不相交并覆盖全部顶点，两向量的所有非零分量模均为 $b$。特别地，$N$ 必为完全平方数。
+\item $m\ge4$ 时不可能混合。
+\end{enumerate}
+情形(2)的一个严格正混合时刻为 $\arccos(1-c/(2w))/|\lambda_1-\lambda_2|$，情形(3)为 $\pi/|\lambda_r-\lambda_s|$。
+\end{theorem}
+$m\le3$ 的解析论证可仅借助经典超越数理论；$m\ge4$ 的论证利用外部形式化的复 Schanuel 定理\cite{OpenAI,Sutherland}。Lean 开发通过实际链接该定理，未增加猜想公理。(2)中若非对角模相等，则由谱投影列的平方范数知 $(N-1)w=a(1-a)$，等式自动满足；为匹配形式化陈述仍保留该式。本定理不保证不同起始顶点共享混合时刻。
+
+\section{谱约化与超越次数}
+由所有不同特征值的 Lagrange 插值可知，谱投影矩阵具有代数数元素。若对角元素 $(E_j)_{vv}=0$，则 $\|E_je_v\|^2=0$，相应列和行均为零，故限制在有效谱支撑是精确约化。去掉公共相位后，任意末态的振幅是 $\sum_r d_rz_r$，其中 $d_r=(E_r)_{uv}$，$z_m=1$，$z_r=e^{it(\lambda_r-\lambda_m)}$；当 $u\ne v$ 时，$\sum_r d_r=0$。
+
+\begin{lemma}[相位秩]\label{lem:rank}
+任意 $t>0$ 时，$m-1$ 个相对相位中至少有 $m-2$ 个在 $\Qb$ 上代数独立。
+\end{lemma}
+\begin{proof}
+对有理线性独立的 $it(\lambda_r-\lambda_m)$ 使用 Schanuel 定理。代数谱间隙使这些指数输入本身的超越次数至多为一，故指数输出至少贡献 $m-2$ 个代数独立相位。对于两个非零独立间隙 $\beta_1,\beta_2$，Gelfond--Schneider 定理也足以得到结论：若代数相位 $z_1\ne1$，则 $z_2$ 为 $z_1^{\beta_2/\beta_1}$ 的一个值；若 $z_1=1$，则 $\beta_1t=2k\pi$ 且 $k\ne0$，$z_2$ 为 $(-1)^{2k\beta_2/\beta_1}$ 的一个值。指数均为代数无理数，两相位不可能同时代数。
+\end{proof}
+一模式下全部概率恒定。二模式下，$D=|z_1-z_2|^2$ 可遍历 $[0,4]$，返回概率为 $1-a(1-a)D$，其他末态概率为 $D|(E_1)_{uv}|^2$。消去 $D$ 即得定理(2)。
+
+\section{四个及以上有效谱模式的禁阻}
+利用引理~\ref{lem:rank}，选遗漏变量为 $x=z_1$，其余相位代数独立，并从中取 $y=z_2$。令
+$A=a_m+\sum_{j=2}^{m-1}a_jz_j$，$B=a_m+\sum_{j=2}^{m-1}a_j/z_j$。
+返回概率达目标的方程为
+\[
+ p(x)=a_1Bx^2+(AB+a_1^2-c)x+a_1A=0.
+\]
+其判别式为 $(AB-(a_1+b)^2)(AB-(a_1-b)^2)$。记 $A'=A-a_2y$，$B'=B-a_2/y$，$C=A'B'$。由于至少还有一个相位变量，$C$ 是非常数 Laurent 多项式，从而在 $\Qb$ 上超越。分别清除两判别式因子的分母 $y$，得
+\[
+ a_2B'y^2+(C+a_2^2-\eta)y+a_2A',\qquad \eta=(a_1\pm b)^2.
+\]
+首末系数非零；其判别式是超越元 $C$ 的非零多项式，故两者均可分；二者之差为 $y$ 的非零常数倍，由此互素。乘积在有理函数域中不是平方，故返回二次式在其余独立相位生成的域上不可约。
+
+对异于起点的末态，令 $D=\sum_{j\ne1}d_jz_j$，$F=\sum_{j\ne1}\bar d_j/z_j$，端点二次式的三系数为 $d_1F$、$|d_1|^2+DF-c$、$\bar d_1D$。若与返回二次式有公共根，则必存在域中的比例因子 $k$。若 $d_1=0$，首项给出 $k=0$，但端点 Laurent 多项式在全部相位均为一时等于 $-c$，矛盾。
+否则首末系数交叉相乘得到 $Ad_1F=\bar d_1DB$。利用其余相位代数独立，对不同的比值 $z_j/z_l$ 比较系数。令 $T_j=d_j/a_j$，则对任意不同 $j,l\ne1$，有 $d_1\bar T_l=\bar d_1T_j$。由于至少有三个这样的指标，所有 $T_j=T$。常数项给出比例因子 $k=\bar d_1T/a_1\in\Qb$，故比例关系升级为常数 Laurent 恒等式。取全部相位为一，得 $k=-c/(1-c)<0$。对三组不同的成对相干项比较系数，得到 $(d_j/a_j)\overline{(d_l/a_l)}=k$。相邻两关系相乘既应为 $k^2>0$，又等于 $k|d_l/a_l|^2\le0$，矛盾。
+
+\section{三个有效谱模式}
+设返回权重为 $A,B,C$，相对相位为 $x,y,1$，重排使 $y$ 超越。返回二次式判别式的两个清分母因子为
+\[
+ BCy^2+(B^2+C^2-(A\pm b)^2)y+BC.
+\]
+二者互素，乘积为平方要求两因子均退化。比较正长度的较大平方和较小平方，得 $\{A,b\}=\{B,C\}$。返回系数向量清分母后可能还有公共根；一次首系数的根为 $-B/C$，末系数的非零根为 $-C/B$。两者共有根要求 $B=C$，而中系数在该根处为零还要求 $A=b$。所以例外情形恰好是两权重相等、第三个等于 $b$。
+其余情形返回二次式不可约，且一次首系数在其根处至少有一个其他系数不为零。由比例关系交叉相乘以及 $y$ 的超越性，端点一次首系数必在同一个根处为零，故二者成常数比例。利用上一节的负相干矛盾即排除非例外情形。
+
+重排例外权重为 $a,a,b$，$a=(1-b)/2$。返回方程精确分解为
+\[
+ xy[(b+ax+ay)(b+a/x+a/y)-b^2]
+ =a(x+y)[a(x+y)+b(1+xy)].
+\]
+若 $a=b$，后一因子为 $a(1+x)(1+y)$，同样意味着三对模式中有一对反相。若 $a\ne b$，后一因子给出 $y=-(ax+b)/(bx+a)$；分母在单位圆上非零，且根据此可逆有理关系和相位秩可知两相位均超越。任取异于起点的末态，写振幅为 $d+ux+vy$，$d+u+v=0$。清除真实共轭振幅方程的分母，再利用超越性，得到多项式恒等式
+\[
+ P(X)Q(X)=b^2X(bX+a)(aX+b),
+\]
+其中
+\begin{align*}
+P(X)&=buX^2+[(a-b)u-(a+b)v]X-au-(a+b)v,\\
+Q(X)&=[-a\bar u-(a+b)\bar v]X^2+
+[(a-b)\bar u-(a+b)\bar v]X+b\bar u.
+\end{align*}
+在 $X=1,-1$ 处求值得 $4|v|^2=b^2$、$4|u|^2=b^2$。因此 $P$ 为二次式，而右端为三次式，次数比较要求 $Q$ 的二次系数为零，即 $au=-(a+b)v$。由于二者模相等且非零、$b>0$，矛盾。
+
+仅剩反相因子 $y=-x$。此时末态振幅为 $d+(u-v)x$，由相位秩可知 $x$ 超越。定模方程是代数系数二次式，其首项必零，故 $d=0$ 或 $u-v=0$，并且非零项的模为 $b$。反之，满足该条件时反相分支上任意单位相位都实现均匀概率。选择两个模式的相位差为 $\pi$ 给出正混合时间。剩余单模式投影列的平方范数为 $b$，各非零分量模方为 $b^2$，故支撑点数恰为 $1/b=\sqrt N$。这完成了包括全等权重 $N=9$ 的三模式分类。
+
+\section{应用与锐性}
+\begin{corollary}
+在非平方维数中，若至少三个有效谱模式具有独立的相对谱间隙，则不存在局部瞬时均匀混合。至少四个有效谱值若具有双传递 Galois 作用，则也不存在局部瞬时均匀混合。
+\end{corollary}
+第一项直接来自主定理。双传递作用下不存在非平凡有理零和根关系是经典结果\cite{Dixon}。其初等证明可通过轨道 Gram 矩阵完成：共同对角值 $D$ 与非对角值 $B$ 满足 $D>B$，由平方差求和得到。示例六顶点图边为 $01,02,03,05,12,14,23$，特征多项式 $X^6-7X^4-4X^3+6X^2+2X-1$ 模5不可约、模17平方自由分解型为 $1,5$，从而 Galois 群传递且点稳定子含其余五点的轮换，故双传递。配套程序另对全部起点核查 Krylov 矩阵非奇异，给出全谱支撑证书（Krylov 列均属于有效投影列的张成空间）。一般定理不依赖图的有限枚举。
+
+\begin{proposition}[平方维数的锐性]
+任意 $N=s^2$、$s\ge2$，均有实对称代数哈密顿量满足三谱模式判据。
+\end{proposition}
+取包含 $v$ 的 $s$ 点集合 $S$，令 $p=s^{-1}\mathbf1_S$，$q=s^{-1}\mathbf1_{S^c}$，$u=(e_v-p+q)/2$，$w=(e_v-p-q)/2$。由于 $p^Te_v=\|p\|^2=1/s$ 且 $\|e_v-p\|^2=\|q\|^2=1-1/s$，$p,u,w$ 相互正交。对应秩一投影将 $e_v$ 分别映射至这三个向量。给三个模式赋予特征值 $0,\sqrt2,\sqrt3$，正交补赋值 $1$，则有效谱间隙独立并满足支撑分离条件。此处不要求哈密顿量是无权邻接矩阵。
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.72\linewidth]{support-decomposition.pdf}
+\caption{维数 $16$ 的三模式锐性示例。$p$ 与 $u-w=q$ 的模分别占据大小为 $4$ 和 $12$ 的互不相交的支撑，反相时合成平坦概率列。此图表示坐标支撑，不代表图的邻接关系。}
+\end{figure}
+\begin{proposition}[不同混合概念的分离]
+任意二的整数幂 $N\ge4$ 均存在正代数加权完全图，禁止局部精确瞬时混合，但允许任意精度的近似瞬时混合及有限随机时间均匀平均混合。
+\end{proposition}
+取归一化 Walsh 特征向量，为全一模式赋值整数 $L>\sum_{j>0}\sqrt{p_j}$，其余赋予不同素数的平方根。减去平均特征值可去掉自环，严格不等式保证非对角元为正。相对谱间隙独立，且所有起点具有全谱支撑，故精确瞬时混合不可能。相位轨道在相对相位环面稠密；取相位 $i^{\operatorname{wt}(j)}$ 给出二阶平坦酉矩阵的张量积。由于 Walsh 基平坦，对角模式平均均匀。对每个非零间隙 $\omega$，在 $0,\pi/|\omega|$ 上的等概率律消掉对应 Fourier 矩；卷积所有这些概率律后整体平移至正时间，即得有限随机时间均匀平均混合。
+
+\section{精确算术接口与可复现性}
+对全实有限 Galois 分裂域，定义 $T_{ij}=\operatorname{Tr}_{K/\mathbb Q}(\lambda_i\lambda_j)$，则有理系数的相对谱间隙关系满足
+\[
+ \sum_{j\ne0}c_j(\lambda_j-\lambda_0)=0
+ \iff\ \forall i,\ \sum_{j\ne0}(T_{ij}-T_{i0})c_j=0 .
+\]
+证明利用有理关系在所有自同构下保持不变以及实共轭值平方和的非负性。这里的迹型是经典数学工具，用于谱算术接口。更一般地，在公共代数数域中表示精确谱坐标，得到有理矩阵；清分母后使用 Smith 分解提取饱和整数关系格。由此独立谱与依赖谱均能产生一般 Laurent 判定器的频率输入。
+
+配套程序可执行独立谱间隙分类、生成整数坐标和关系格、导出一般端点 Laurent 多项式；若谱不在独立间隙分类范围内，明确输出超出当前分类范围，而非错误否定混合。程序自身未获 Lean 认证，亦未实现完整实代数判定。回归覆盖完全图、一模式、平方维数锐性构造、不可能情形、依赖谱、四环、六顶点模素数证书及复代数相位签名。
+
+\paragraph{形式化验证}
+行、列约定的分类定理均针对真实矩阵指数（完整 Lean 声明名见验证清单）。列定理将行判据应用于 $H^T$；谱不变、插值谱投影转置，因而与正文列条件一致。复现包包含93个自有依赖模块及5个接口和链接模块，外部 Schanuel 定理的版本与归属见验证清单。原依赖模块经过官方 LeanChecker 重放；链接模块在已编译外部证明环境中经模块感知的内核重放，报告仅含标准公理。平方维数构造、分离图族及配套精确程序属于解析或计算成果，尚未单独形式化。外部证明的依赖闭包已在本地编译，本工作未重新独立重放其全部闭包；原始 Schanuel 证明的独立验证另见\cite{Sutherland}。本文及程序尚未经独立同行评审，查新范围见补充审查记录。
+
+\begingroup\small\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{CG} G. Coutinho and K. Guo, Selected open problems in continuous-time quantum walks, \emph{Special Matrices} (2024), \href{https://doi.org/10.1515/spma-2024-0025}{doi:10.1515/spma-2024-0025}.
+\bibitem{Monterde} H. Monterde, Local $\epsilon$-uniform mixing in continuous quantum walks, \href{https://arxiv.org/abs/2603.20977}{arXiv:2603.20977} (2026).
+\bibitem{Chiral} L. Levine et al., Uniform mixing in chiral quantum walks, \href{https://arxiv.org/abs/2605.04414}{arXiv:2605.04414v3} (2026).
+\bibitem{Sedentary} C. Godsil, Sedentary quantum walks, \emph{Linear Algebra Appl.} 614 (2021), 356--375, \href{https://doi.org/10.1016/j.laa.2020.08.027}{doi:10.1016/j.laa.2020.08.027}.
+\bibitem{GMR} C. Godsil, N. Mullin and A. Roy, Uniform mixing and association schemes, \emph{Electron. J. Combin.} 24(3), P3.22 (2017).
+\bibitem{Kang} M. Kang, Moment methods for uniform average mixing on strongly regular graphs, \href{https://arxiv.org/abs/2610.10017}{arXiv:2610.10017} (2026).
+\bibitem{Ye} Z. Ye, Instantaneous uniform mixing on cycle graphs, v1.0.1 (December 2026), \href{https://openquantumproblems.com/p/A36}{OQP A36}.
+\bibitem{Balani} R. Balani, Uniform mixing of continuous-time quantum walks on cycles and Schanuel's conjecture, \href{https://arxiv.org/abs/2612.33602}{arXiv:2612.33602v2} (2026).
+\bibitem{Dixon} J. D. Dixon, Polynomials with nontrivial relations between their roots, \emph{Acta Arith.} 82 (1997), 293--302, Theorem 1$'$.
+\bibitem{OpenAI} OpenAI, Schanuel's conjecture (December 11, 2026), manuscript and Lean development, \url{https://github.com/openai/math/tree/main/preprints/Schanuels-conjecture-December-11-2026}.
+\bibitem{Sutherland} A. V. Sutherland, verification report for the Schanuel formalization, \url{https://math.mit.edu/~drew/schanuel/}.
+\end{thebibliography}\endgroup
+
+\section*{AI 使用声明}
+本研究中的数学探索、证明发展、形式化、精确计算和论文撰写均有大量 AI 参与。外部证明与经典结果均归属相应来源。形式化及计算核查不等同于独立同行评审。此预印本不署个人姓名。
+\end{document}

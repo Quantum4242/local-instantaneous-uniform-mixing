@@ -1,0 +1,10 @@
+constructed projector columns, partial support, direct witness 4 2
+constructed projector columns, partial support, direct witness 9 5
+constructed projector columns, partial support, direct witness 16 10
+constructed projector columns, partial support, direct witness 25 17
+direct complete graph threshold 2
+direct complete graph threshold 3
+direct complete graph threshold 4
+direct complete graph threshold 5
+saturated integer kernel Matrix([[3, 2, -6]])
+INDEPENDENT AUDIT PASSED
