@@ -13,6 +13,8 @@ This paper classifies **local** instantaneous uniform mixing from an initial coo
 | 3 | Equal-weight antipodal pair plus a complementary projector, with disjoint support; perfect-square dimension |
 | ≥4 | Impossible |
 
+For any nonempty set of starting sites with independently supported relative gaps, individual local mixing implies a common mixing time. This synchronization corollary is also Lean-verified for both row and physical column conventions.
+
 The theorem is a special-sector contribution towards [Coutinho–Guo Open Problem 3.3](https://doi.org/10.1515/spma-2024-0025), not a claim to solve the entire global problem. Random-time uniform average mixing, approximate mixing, and exact instantaneous mixing are different notions.
 
 ## Read
@@ -36,7 +38,7 @@ python test_independent_audit.py
 
 On Linux, run `bash scripts/verify.sh` to rebuild and replay the legacy quantum-walk modules, build the pinned external Schanuel dependency, convert the quantum-walk imports to the Lean module system, and compile and replay the linked declarations. This is a large build; the external closure alone contains 1,710 modules. `bash scripts/verify.sh legacy` and `bash scripts/verify.sh linked` split the two verification paths. No unpublished general decision theorem is included.
 
-本文的主分类已形式化；两个无限构造及精确程序属于解析/计算成果，并未单独形式化。论文未经过外部同行评审。参考来源、复现范围和外部定理归属均单独列明。
+本文的主分类及多起点同步推论已形式化；两个无限构造及精确程序属于解析/计算成果，并未单独形式化。论文未经过外部同行评审。参考来源、复现范围和外部定理归属均单独列明。
 
 ## AI-use declaration
 

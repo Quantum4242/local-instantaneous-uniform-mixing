@@ -91,3 +91,5 @@ CyclePilotProjectionRowNorm
 CyclePilotThreeModeSquare
 CyclePilotDoubleTransitiveGaps
 CyclePilotGaloisMixingObstruction
+CyclePilotSyncPair
+CyclePilotSyncPhysical

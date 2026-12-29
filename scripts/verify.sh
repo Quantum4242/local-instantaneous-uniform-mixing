@@ -15,8 +15,8 @@ export QW_JOBS="${QW_JOBS:-2}"
 echo "Build outputs and logs: $tmp"
 if [[ "${1:-all}" != linked ]]; then
   python "$root/scripts/build_dag.py" "$root/legacy" "$tmp/legacy" --stock-check \
-    CyclePilotIndependentGapClassification CyclePilotGaloisMixingObstruction CyclePilotSchanuelAdapter | tee "$tmp/legacy.log"
-  grep -qx 'DONE 93' "$tmp/legacy.log"
+    CyclePilotIndependentGapClassification CyclePilotGaloisMixingObstruction CyclePilotSchanuelAdapter CyclePilotSyncPhysical | tee "$tmp/legacy.log"
+  grep -qx 'DONE 95' "$tmp/legacy.log"
 fi
 if [[ "${1:-all}" == legacy ]]; then exit 0; fi
 # Do not vendor upstream proofs; clone the exact public port and exact split patch.
@@ -30,11 +30,11 @@ grep -qx 'DONE 1710' "$tmp/external.log"
 export LEAN_PATH="$tmp/external-compiled:$LEAN_PATH"
 python "$root/scripts/port_modules.py" "$root/legacy" "$tmp/ported" > "$tmp/ported-module-sha256.txt"
 cmp "$tmp/ported-module-sha256.txt" "$root/proof/ported-module-sha256.txt"
-for m in LocalSchanuelInterface LocalSchanuel IntegratedIndependentGapClassification IntegratedGaloisMixing IntegratedColumnClassification; do cp "$root/lean/$m.lean" "$tmp/ported/"; done
-python "$root/scripts/build_dag.py" "$tmp/ported" "$tmp/linked" IntegratedColumnClassification IntegratedGaloisMixing | tee "$tmp/linked.log"
-grep -qx 'DONE 98' "$tmp/linked.log"
+for m in LocalSchanuelInterface LocalSchanuel IntegratedIndependentGapClassification IntegratedGaloisMixing IntegratedColumnClassification IntegratedSynchronization; do cp "$root/lean/$m.lean" "$tmp/ported/"; done
+python "$root/scripts/build_dag.py" "$tmp/ported" "$tmp/linked" IntegratedColumnClassification IntegratedGaloisMixing IntegratedSynchronization | tee "$tmp/linked.log"
+grep -qx 'DONE 101' "$tmp/linked.log"
 export LEAN_PATH="$tmp/linked:$LEAN_PATH"
-for m in LocalSchanuelInterface LocalSchanuel IntegratedIndependentGapClassification IntegratedGaloisMixing IntegratedColumnClassification; do
+for m in LocalSchanuelInterface LocalSchanuel IntegratedIndependentGapClassification IntegratedGaloisMixing IntegratedColumnClassification IntegratedSynchronization; do
     lean --run "$root/scripts/ModuleAwareReplay.lean" "$m"
 done | tee "$tmp/replay.log"
 python - "$tmp/linked/logs" <<'PY'

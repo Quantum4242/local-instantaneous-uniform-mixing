@@ -1,0 +1,14 @@
+'SyncPhysical.W_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SyncPhysical.two_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SyncPhysical.three_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SyncPhysical.antipodal_of_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+CyclePilotSyncPhysical.lean:244:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'SyncPhysical.three_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SyncPhysical.synchronized' depends on axioms: [propext, Classical.choice, Quot.sound]

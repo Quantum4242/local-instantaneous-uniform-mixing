@@ -24,10 +24,10 @@
 \begin{document}
 \begin{center}{\LARGE 有理线性独立谱间隙下的局部瞬时均匀混合\par}\vspace{.7em}{\small 2026年12月29日·预印本\par}\end{center}\vspace{-.6em}
 \begin{abstract}
-研究有限代数厄米哈密顿量在起始顶点有效谱间隙有理线性独立时的局部瞬时均匀混合，给出完全不含时间变量的充要分类。两个有效谱模式由谱投影矩阵的初等代数条件判定；三个有效谱模式须存在一对返回权重相等的反相模式，另一个模式的返回权重为 $1/\sqrt N$，并满足相应谱投影向量的支撑分离条件；四个及以上有效谱模式均不可能实现精确瞬时均匀混合。证明结合超越次数约束、返回概率二次式、常数比例刚性和负相干矛盾。进一步得到非平方维数禁阻、双传递 Galois 群判据、任意平方维数的可实现构造，以及区分精确瞬时、近似瞬时和随机时间平均混合的无限加权图族。主分类定理已在 Lean 4 中形式化，并接入外部 Schanuel 定理证明。配套精确代数程序能够在独立间隙范围内执行判定、提取整数谱坐标，不宣称已实现任意依赖谱的完整求解。
+研究有限代数厄米哈密顿量在起始顶点有效谱间隙有理线性独立时的局部瞬时均匀混合，给出完全不含时间变量的充要分类。两个有效谱模式由谱投影矩阵的初等代数条件判定；三个有效谱模式须存在一对返回权重相等的反相模式，另一个模式的返回权重为 $1/\sqrt N$，并满足相应谱投影向量的支撑分离条件；四个及以上有效谱模式均不可能实现精确瞬时均匀混合。各起点的有效谱间隙独立时，分别可混合蕴含共同时间混合。证明结合超越次数约束、返回概率二次式、常数比例刚性和负相干矛盾。进一步得到非平方维数禁阻、双传递 Galois 群判据、任意平方维数的可实现构造，以及区分精确瞬时、近似瞬时和随机时间平均混合的无限加权图族。主分类定理已在 Lean 4 中形式化，并接入外部 Schanuel 定理证明。配套精确代数程序能够在独立间隙范围内执行判定、提取整数谱坐标，不宣称已实现任意依赖谱的完整求解。
 \end{abstract}
 \section{问题与主要定理}
-给定 $N>1$ 维有限代数厄米矩阵 $H=H^*$，演化矩阵为 $U(t)=e^{itH}$。固定初态 $e_v$，若存在 $t>0$ 使任意末态 $u$ 满足 $|U(t)_{uv}|^2=1/N$，则称起始顶点 $v$ 存在局部瞬时均匀混合。全局瞬时均匀混合要求全部起点在同一时刻均匀；近似瞬时混合和随机时间均匀平均混合具有不同的物理含义。Coutinho 与 Guo 的开放问题3.3要求建立不含时间的谱判据\cite{CG}。已有局部混合和近似混合研究\cite{Monterde,Chiral}；两模式情形包含 Godsil 的锥图与完全图结果\cite{Sedentary}。关联方案和近期结合 Schanuel 定理与公共因子的环图研究\cite{GMR,Kang,Ye,Balani}构成本工作的背景。本文在不同设定中使用公共因子思想，主要结构贡献为独立间隙下三模式的刚性及四模式以上的普遍禁阻。本文研究独立有效谱间隙的完整分类，并不处理任意谱关系的全部情形。
+给定 $N>1$ 维有限代数厄米矩阵 $H=H^*$，演化矩阵为 $U(t)=e^{itH}$。固定初态 $e_v$，若存在 $t>0$ 使任意末态 $u$ 满足 $|U(t)_{uv}|^2=1/N$，则称起始顶点 $v$ 存在局部瞬时均匀混合。全局瞬时均匀混合要求全部起点在同一时刻均匀；近似瞬时混合和随机时间均匀平均混合具有不同的物理含义。Coutinho 与 Guo 的开放问题3.3要求建立不含时间的谱判据\cite{CG}。已有局部混合和近似混合研究\cite{Monterde,Chiral}；两模式情形包含 Godsil 的锥图与完全图结果\cite{Sedentary}。关联方案和近期结合 Schanuel 定理与公共因子的环图及循环图研究\cite{GMR,Kang,Ye,Balani,CaoLuo}构成本工作的背景。本文在不同设定中使用公共因子思想，主要结构贡献为独立间隙下三模式的刚性及四模式以上的普遍禁阻。本文研究独立有效谱间隙的完整分类，并不处理任意谱关系的全部情形。
 
 设 $E_1,\ldots,E_m$ 为满足 $E_j e_v\ne0$ 的不同谱投影，对应特征值 $\lambda_j$。令
 \[
@@ -47,7 +47,7 @@
 \end{enumerate}
 情形(2)的一个严格正混合时刻为 $\arccos(1-c/(2w))/|\lambda_1-\lambda_2|$，情形(3)为 $\pi/|\lambda_r-\lambda_s|$。
 \end{theorem}
-$m\le3$ 的解析论证可仅借助经典超越数理论；$m\ge4$ 的论证利用外部形式化的复 Schanuel 定理\cite{OpenAI,Sutherland}。Lean 开发通过实际链接该定理，未增加猜想公理。(2)中若非对角模相等，则由谱投影列的平方范数知 $(N-1)w=a(1-a)$，等式自动满足；为匹配形式化陈述仍保留该式。本定理不保证不同起始顶点共享混合时刻。
+$m\le3$ 的解析论证可仅借助经典超越数理论；$m\ge4$ 的论证利用外部形式化的复 Schanuel 定理\cite{OpenAI,Sutherland}。Lean 开发通过实际链接该定理，未增加猜想公理。(2)中若非对角模相等，则由谱投影列的平方范数知 $(N-1)w=a(1-a)$，等式自动满足；为匹配形式化陈述仍保留该式。下文进一步在各起点的有效谱间隙独立时推出共同混合时刻。
 
 \section{谱约化与超越次数}
 由所有不同特征值的 Lagrange 插值可知，谱投影矩阵具有代数数元素。若对角元素 $(E_j)_{vv}=0$，则 $\|E_je_v\|^2=0$，相应列和行均为零，故限制在有效谱支撑是精确约化。去掉公共相位后，任意末态的振幅是 $\sum_r d_rz_r$，其中 $d_r=(E_r)_{uv}$，$z_m=1$，$z_r=e^{it(\lambda_r-\lambda_m)}$；当 $u\ne v$ 时，$\sum_r d_r=0$。
@@ -103,9 +103,24 @@ Q(X)&=[-a\bar u-(a+b)\bar v]X^2+
 
 仅剩反相因子 $y=-x$。此时末态振幅为 $d+(u-v)x$，由相位秩可知 $x$ 超越。定模方程是代数系数二次式，其首项必零，故 $d=0$ 或 $u-v=0$，并且非零项的模为 $b$。反之，满足该条件时反相分支上任意单位相位都实现均匀概率。选择两个模式的相位差为 $\pi$ 给出正混合时间。剩余单模式投影列的平方范数为 $b$，各非零分量模方为 $b^2$，故支撑点数恰为 $1/b=\sqrt N$。这完成了包括全等权重 $N=9$ 的三模式分类。
 
+\section{独立间隙起点的同步}
+\begin{corollary}[局部到同时混合]\label{cor:sync}
+设 $S$ 为非空起点集，且每个 $v\in S$ 的自身有效相对谱间隙均有理线性独立。则
+\[
+\begin{split}
+ &\forall v\in S\;\exists t_v>0\;\forall u:\ |U(t_v)_{uv}|^2=c,\\
+ &\exists t>0\;\forall v\in S\;\forall u:\ |U(t)_{uv}|^2=c
+\end{split}
+\]
+等价。$S$ 为全体顶点时即得到全局混合判据。这里不要求全谱的间隙独立。
+\end{corollary}
+\begin{proof}
+对每个可混合起点 $v$，取二模式时的两个模式或三模式时的反相模式对。对任意 $u\ne v$，这两个谱投影的元素模方均为 $w_v$ 且 $0<w_v<c$。二模式时由定理(2)有 $w_v\le c/[4(1-c)]\le c/2$。三模式时，在第三个投影的支撑上，模式对的元素均为该投影元素的负一半；在补集上二者相反。因此 $w_v=c/4$。所有其他谱投影在该非对角位置的模方只能是零或 $c$（无效模式为零）。对不同的 $u,v\in S$，厄米对称性将各自的模式对及 $w_v$ 对齐，因而共享同一对 $(r,s)$ 和权重 $w$。两模式的混合条件由 $2(1-\cos((\lambda_r-\lambda_s)t))=c/w$ 实现；三模式时 $c/w=4$ 正是反相条件。由于 $0<c/w\le4$，共同正时间 $t=\arccos(1-c/(2w))/|\lambda_r-\lambda_s|$ 存在。单元素 $S$ 直接取其单独混合时刻。逆向显然。
+\end{proof}
+
 \section{应用与锐性}
 \begin{corollary}
-在非平方维数中，若至少三个有效谱模式具有独立的相对谱间隙，则不存在局部瞬时均匀混合。至少四个有效谱值若具有双传递 Galois 作用，则也不存在局部瞬时均匀混合。
+在非平方维数中，若至少三个有效谱模式具有独立的相对谱间隙，则不存在局部瞬时均匀混合。若整个有效谱至少包含四个谱值且其上存在相容的双传递 Galois 作用，则不存在局部瞬时均匀混合。
 \end{corollary}
 第一项直接来自主定理。双传递作用下不存在非平凡有理零和根关系是经典结果\cite{Dixon}。其初等证明可通过轨道 Gram 矩阵完成：共同对角值 $D$ 与非对角值 $B$ 满足 $D>B$，由平方差求和得到。示例六顶点图边为 $01,02,03,05,12,14,23$，特征多项式 $X^6-7X^4-4X^3+6X^2+2X-1$ 模5不可约、模17平方自由分解型为 $1,5$，从而 Galois 群传递且点稳定子含其余五点的轮换，故双传递。配套程序另对全部起点核查 Krylov 矩阵非奇异，给出全谱支撑证书（Krylov 列均属于有效投影列的张成空间）。一般定理不依赖图的有限枚举。
 
@@ -135,7 +150,7 @@ Q(X)&=[-a\bar u-(a+b)\bar v]X^2+
 配套程序可执行独立谱间隙分类、生成整数坐标和关系格、导出一般端点 Laurent 多项式；若谱不在独立间隙分类范围内，明确输出超出当前分类范围，而非错误否定混合。程序自身未获 Lean 认证，亦未实现完整实代数判定。回归覆盖完全图、一模式、平方维数锐性构造、不可能情形、依赖谱、四环、六顶点模素数证书及复代数相位签名。
 
 \paragraph{形式化验证}
-行、列约定的分类定理均针对真实矩阵指数（完整 Lean 声明名见验证清单）。列定理将行判据应用于 $H^T$；谱不变、插值谱投影转置，因而与正文列条件一致。复现包包含93个自有依赖模块及5个接口和链接模块，外部 Schanuel 定理的版本与归属见验证清单。原依赖模块经过官方 LeanChecker 重放；链接模块在已编译外部证明环境中经模块感知的内核重放，报告仅含标准公理。平方维数构造、分离图族及配套精确程序属于解析或计算成果，尚未单独形式化。外部证明的依赖闭包已在本地编译，本工作未重新独立重放其全部闭包；原始 Schanuel 证明的独立验证另见\cite{Sutherland}。本文及程序尚未经独立同行评审，查新范围见补充审查记录。
+行、列约定的分类定理均针对真实矩阵指数（完整 Lean 声明名见验证清单）。列定理将行判据应用于 $H^T$；谱不变、插值谱投影转置，因而与正文列条件一致。推论~\ref{cor:sync} 的行与物理列约定也已形式化验证。复现包包含95个自有依赖模块及6个接口和链接模块，外部 Schanuel 定理的版本与归属见验证清单。原依赖模块经过官方 LeanChecker 重放；链接模块在已编译外部证明环境中经模块感知的内核重放，报告仅含标准公理。平方维数构造、分离图族及配套精确程序属于解析或计算成果，尚未单独形式化。外部证明的依赖闭包已在本地编译，本工作未重新独立重放其全部闭包；原始 Schanuel 证明的独立验证另见\cite{Sutherland}。本文及程序尚未经独立同行评审，查新范围见补充审查记录。
 
 \begingroup\small\begin{thebibliography}{99}
 \setlength{\itemsep}{1pt}
@@ -147,6 +162,7 @@ Q(X)&=[-a\bar u-(a+b)\bar v]X^2+
 \bibitem{Kang} M. Kang, Moment methods for uniform average mixing on strongly regular graphs, \href{https://arxiv.org/abs/2610.10017}{arXiv:2610.10017} (2026).
 \bibitem{Ye} Z. Ye, Instantaneous uniform mixing on cycle graphs, v1.0.1 (December 2026), \href{https://openquantumproblems.com/p/A36}{OQP A36}.
 \bibitem{Balani} R. Balani, Uniform mixing of continuous-time quantum walks on cycles and Schanuel's conjecture, \href{https://arxiv.org/abs/2612.33602}{arXiv:2612.33602v2} (2026).
+\bibitem{CaoLuo} X. Cao and G. Luo, Instantaneous uniform mixing on circulant graphs, \href{https://arxiv.org/abs/2612.38598}{arXiv:2612.38598v1} (2026).
 \bibitem{Dixon} J. D. Dixon, Polynomials with nontrivial relations between their roots, \emph{Acta Arith.} 82 (1997), 293--302, Theorem 1$'$.
 \bibitem{OpenAI} OpenAI, Schanuel's conjecture (December 11, 2026), manuscript and Lean development, \url{https://github.com/openai/math/tree/main/preprints/Schanuels-conjecture-December-11-2026}.
 \bibitem{Sutherland} A. V. Sutherland, verification report for the Schanuel formalization, \url{https://math.mit.edu/~drew/schanuel/}.

@@ -13,6 +13,8 @@ Internal mathematical and literature review, not independent peer review.
 - Finite random-time distribution in the Walsh example is obtained by convolving binary laws to annihilate each nonzero spectral gap. The independent torus orbit gives approximation; the local obstruction forbids exact instantaneous mixing.
 - The executable only decides independent-gap cases and outputs a separate outside-sector status for dependent gaps. The Smith-coordinate compiler is not a full general real-algebraic decision engine.
 
+- Synchronization: for every successful start, the two distinguished projector entries on every off-diagonal coordinate have a common squared magnitude strictly between zero and $1/N$; all other modes have squared magnitude either zero or $1/N$. Hermitian symmetry therefore matches mode pairs and clocks across starts. The new local-to-simultaneous equivalence holds only under the per-start independent-gap hypothesis, with no need for full-spectrum independence. Row and physical-column statements are Lean verified.
+
 ## Literature and priority
 
 Sources rechecked on 29 December 2026. No identical classification was located in these works; this is not an exhaustive priority guarantee.
@@ -23,6 +25,7 @@ Sources rechecked on 29 December 2026. No identical classification was located i
 * [Levine et al., arXiv:2605.04414v3](https://arxiv.org/abs/2605.04414v3): oriented/signature Hamiltonians, complete graph examples, and measurement-guided mixing; not a supported independent-gap classification.
 * [Godsil–Mullin–Roy (2017)](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v24i3p22) and [Kang, arXiv:2610.10017](https://arxiv.org/abs/2610.10017): association schemes, strongly regular graphs, and random-time mixing. The latter corrects parts of the former instantaneous classification. No independent priority claim over SRG results.
 * [Ye, OQP A36](https://openquantumproblems.com/p/A36) and [Balani, arXiv:2612.33602v2](https://arxiv.org/html/2612.33602v2): earlier Schanuel/common-factor reduction for cycles, with distinct arguments to exclude a common factor. We credit this method and do not claim the cycle conjecture. The current different proof uses the return-probability quadratic and endpoint coefficient independence; the main claim is the independent-gap structural classification.
+* [Cao and Luo, arXiv:2612.38598v1](https://arxiv.org/abs/2612.38598): classifies simple undirected circulant graphs using Schanuel and cyclotomic Galois arguments. This is an earlier special-family common-factor method; the present arbitrary Hermitian independent-supported-gap classification and synchronization are distinct.
 * Dixon (1997), Acta Arith. 82, 293–302, Theorem 1': double transitivity excludes nontrivial rational zero-sum root relations. The orbit Gram argument is an alternative classical arithmetic derivation, not the novel quantum-walk content.
 * [OpenAI, Schanuel's conjecture](https://github.com/openai/math/tree/main/preprints/Schanuels-conjecture-December-11-2026) and [A. Sutherland's verification report](https://math.mit.edu/~drew/schanuel/): external mathematical result, with machine checks on the original version. Our linked result uses the actual theorem, not a locally assumed axiom. Our port and replay bounds are in VERIFICATION.md.
 
